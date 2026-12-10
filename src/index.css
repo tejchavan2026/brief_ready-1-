@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #e2e8f0;
+    background-color: #081028;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-grid-dark {
+    background-image: linear-gradient(to right, rgba(127, 37, 251, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 194, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .dash-card {
+    background-color: #0b1739;
+    border: 1px solid #1b2c5e;
+    box-shadow: 0 8px 30px -6px rgba(3, 7, 20, 0.55);
+  }
+
+  .dash-input {
+    background-color: #0a1330;
+    border: 1px solid #1f3168;
+    color: #ffffff;
+  }
+
+  .dash-input::placeholder {
+    color: #7e89ac;
+  }
+
+  .dash-input:focus {
+    border-color: #cb3cff;
+    box-shadow: 0 0 0 3px rgba(203, 60, 255, 0.16);
+    outline: none;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#CB3CFF] via-[#9E5EFF] to-[#00C2FF] bg-clip-text text-transparent;
+  }
+
+  .gradient-btn {
+    background: linear-gradient(135deg, #cb3cff 0%, #7f25fb 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 20px -4px rgba(203, 60, 255, 0.45);
+    transition: all 0.2s ease;
+  }
+
+  .gradient-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+    box-shadow: 0 8px 26px -4px rgba(203, 60, 255, 0.65);
+    transform: translateY(-1px);
+  }
+
+  .gradient-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+/* Dark theme custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060b1d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f3168;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #cb3cff;
+}
+
+/* Clean white paper print layout for Print Project Brief */
+@media print {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container,
+  .print-container section,
+  .print-container div,
+  .print-container blockquote {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .print-container h1,
+  .print-container h2,
+  .print-container h3,
+  .print-container p,
+  .print-container span {
+    color: #0f172a !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
